@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dilara'nın Gizli Bahçesi 💜</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #243526;
+  color: white;
+  font-family: Georgia, serif;
+}
+
+.header {
+  position: absolute;
+  z-index: 20;
+  top: 12px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  text-shadow: 0 2px 8px #39243d;
+  pointer-events: none;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: clamp(22px, 4vw, 36px);
+  color: #fff0ff;
+}
+
+.header p {
+  margin: 7px;
+  font-size: 14px;
+}
+
+.counter {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 30px;
+  background: #68466f;
+  box-shadow: 0 3px 12px #26182c88;
+}
+
+.garden {
+  height: 100vh;
+  min-height: 680px;
+  min-width: 320px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(to bottom,
+      #d5b2c7 0%,
+      #b58cae 29%,
+      #59764b 30%,
+      #46633d 100%);
+}
+
+.sun {
+  position: absolute;
+  top: 4%;
+  right: 12%;
+  width: clamp(65px, 9vw, 110px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffe5a5;
+  box-shadow: 0 0 55px 15px #ffdda477;
+}
+
+.cloud {
+  position: absolute;
+  top: 13%;
+  left: 13%;
+  width: 100px;
+  height: 22px;
+  border-radius: 50%;
+  background: #f5d7e2;
+  opacity: .25;
+  filter: blur(8px);
+}
+
+/* Bahçe */
+
+.grass {
+  position: absolute;
+  inset: 30% 0 0;
+  background:
+    radial-gradient(ellipse at 20% 40%, #66834b 0%, transparent 35%),
+    radial-gradient(ellipse at 80% 65%, #304b31 0%, transparent 40%),
+    linear-gradient(135deg, #587748, #304b31);
+}
+
+.path {
+  position: absolute;
+  z-index: 2;
+  top: 35%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10%;
+  min-width: 65px;
+  height: 64%;
+  background: repeating-linear-gradient(
+    to bottom,
+    #d0b69b 0px,
+    #d0b69b 37px,
+    #9d806d 39px,
+    #9d806d 42px
+  );
+  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+  box-shadow: 0 0 12px #1c2b1b55;
+}
+
+/* Ev */
+
+.house {
+  position: absolute;
+  z-index: 5;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(145px, 18vw, 225px);
+  height: clamp(110px, 14vw, 165px);
+  background: #9d6b4b;
+  border: 5px solid #69432f;
+  border-radius: 5px;
+  box-shadow: 0 10px 20px #1e291c77;
+}
+
+.roof {
+  position: absolute;
+  left: -12%;
+  top: -48%;
+  width: 124%;
+  height: 55%;
+  background: #63414b;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 5px 3px #34202c);
+}
+
+.door {
+  position: absolute;
+  bottom: 0;
+  left: 42%;
+  width: 25%;
+  height: 65%;
+  background: #503326;
+  border: 5px solid #c08b5b;
+  border-bottom: 0;
+  border-radius: 35px 35px 0 0;
+}
+
+.window {
+  position: absolute;
+  top: 20%;
+  width: 20%;
+  height: 32%;
+  background: #ffe5a5;
+  border: 5px solid #593d31;
+  box-shadow: 0 0 15px #ffe7ad;
+}
+
+.window.left { left: 8%; }
+.window.right { right: 8%; }
+
+/* Süsler */
+
+.bench {
+  position: absolute;
+  z-index: 4;
+  left: 9%;
+  top: 54%;
+  font-size: clamp(35px, 5vw, 58px);
+  filter: drop-shadow(0 5px 3px #172619);
+}
+
+.lantern {
+  position: absolute;
+  z-index: 4;
+  font-size: 35px;
+  filter: drop-shadow(0 0 10px #ffe5a0);
+}
+
+.lantern.one { left: 24%; top: 62%; }
+.lantern.two { right: 22%; top: 54%; }
+
+.fence {
+  position: absolute;
+  z-index: 3;
+  bottom: 3%;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  border-top: 8px solid #77533b;
+  border-bottom: 6px solid #77533b;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 35px,
+    #876044 36px 43px,
+    transparent 44px 65px
+  );
+  opacity: .8;
+}
+
+/* Çiçekler */
+
+#flowers {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.flower {
+  position: absolute;
+  width: clamp(45px, 6vw, 78px);
+  height: auto;
+  overflow: visible;
+  transform-origin: bottom center;
+  animation: sway 3.5s ease-in-out infinite alternate;
+  filter: drop-shadow(0 4px 3px #20301c88);
+}
+
+@keyframes sway {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+
+.flower.small {
+  width: clamp(28px, 4vw, 48px);
+}
+
+.butterfly {
+  position: absolute;
+  z-index: 8;
+  font-size: 25px;
+  animation: flutter 5s ease-in-out infinite alternate;
+}
+
+@keyframes flutter {
+  from { transform: translate(0, 0) rotate(-12deg); }
+  to { transform: translate(18px, -20px) rotate(15deg); }
+}
+
+/* Bulunacak nesneler */
+
+.item {
+  position: absolute;
+  z-index: 12;
+  width: 49px;
+  height: 49px;
+  border: 2px solid #ffe8c2;
+  border-radius: 50%;
+  background: #76517b;
+  font-size: 26px;
+  cursor: pointer;
+  box-shadow: 0 0 12px #ffe8c288;
+  animation: sparkle 1.5s infinite alternate;
+}
+
+@keyframes sparkle {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+.item.found {
+  display: none;
+}
+
+#chest {
+  display: none;
+  position: absolute;
+  z-index: 15;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 65px;
+  background: #ffffff22;
+  border: 2px solid #ffffff55;
+  border-radius: 12px;
+  padding: 8px;
+  cursor: pointer;
+  animation: sparkle 1s infinite alternate;
+}
+
+.hint {
+  position: absolute;
+  z-index: 18;
+  bottom: 8px;
+  width: 100%;
+  text-align: center;
+  text-shadow: 0 2px 5px #17251b;
+  font-size: 15px;
+  padding: 5px;
+  pointer-events: none;
+}
+
+/* Hediye mektubu */
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  background: #170f20eF;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.letter {
+  width: min(430px, 100%);
+  background: linear-gradient(145deg, #fff0df, #e8c9d6);
+  color: #563b54;
+  padding: 28px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 0 35px #d7a5e5;
+}
+
+.letter h2 { color: #80518a; }
+.bouquet { font-size: 60px; }
+
+.letter button {
+  border: 0;
+  border-radius: 25px;
+  padding: 12px 25px;
+  color: white;
+  background: #754c78;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+@media (max-width: 600px) {
+  .garden { min-height: 680px; }
+  .house { top: 21%; }
+  .path { top: 36%; }
+  .bench { left: 4%; }
+  .hint { font-size: 13px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="garden">
+
+  <div class="sun"></div>
+  <div class="cloud"></div>
+  <div class="grass"></div>
+
+  <header class="header">
+    <h1>Dilara'nın Gizli Bahçesi 💜</h1>
+    <p>Seni bekleyen küçük sürprizleri bul...</p>
+    <div class="counter">
+      Bulunan sürpriz: <span id="count">0</span> / 5
+    </div>
+  </header>
+
+  <div class="house">
+    <div class="roof"></div>
+    <div class="window left"></div>
+    <div class="window right"></div>
+    <div class="door"></div>
+  </div>
+
+  <div class="path"></div>
+
+  <div class="bench">🪑</div>
+  <div class="lantern one">🏮</div>
+  <div class="lantern two">🏮</div>
+
+  <div id="flowers"></div>
+
+  <div class="butterfly" style="top:42%;left:35%">🦋</div>
+  <div class="butterfly" style="top:67%;right:16%;animation-delay:1s">🦋</div>
+
+  <div class="fence"></div>
+
+  <button class="item" style="top:48%;left:13%" onclick="collect(this)">🧸</button>
+  <button class="item" style="top:64%;left:78%" onclick="collect(this)">💌</button>
+  <button class="item" style="top:75%;left:27%" onclick="collect(this)">💜</button>
+  <button class="item" style="top:43%;right:15%" onclick="collect(this)">🌟</button>
+  <button class="item" style="top:79%;right:30%" onclick="collect(this)">🎀</button>
+
+  <button id="chest" onclick="openGift()">🎁</button>
+
+  <div class="hint" id="hint">
+    Bahçedeki beş sürprizi bulmak için üzerlerine dokun!
+  </div>
+
+</div>
+
+<div class="modal" id="modal">
+  <div class="letter">
+    <div class="bouquet">💐🌷🌹</div>
+    <h2>Senin için... 💜</h2>
+    <p>Bu bahçedeki her çiçek sana özel.</p>
+    <p><strong>Seni seviyorum. Senden vazgeçmiycem.</strong></p>
+    <p>Umarım bu küçük sürpriz yüzünde bir tebessüm oluşturur.</p>
+    <button onclick="closeLetter()">Kapat</button>
+  </div>
+</div>
+
+<script>
+const flowers = document.getElementById("flowers");
+
+const positions = [
+  [2, 37, "lily"], [9, 45, "rose"],
+  [18, 70, "lily"], [25, 53, "rose"],
+  [32, 78, "lily"], [40, 62, "rose"],
+  [60, 65, "lily"], [70, 42, "rose"],
+  [80, 72, "lily"], [91, 51, "rose"],
+  [5, 82, "rose"], [55, 82, "lily"],
+  [74, 84, "rose"], [94, 84, "lily"],
+  [34, 42, "lily"], [65, 48, "rose"],
+  [14, 58, "lily"], [86, 60, "rose"]
+];
+
+function makeFlower(x, y, type, index) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 100 130");
+  svg.classList.add("flower");
+  if (index % 3 === 0) svg.classList.add("small");
+
+  const lily = type === "lily";
+  const petal = lily ? "#a879d0" : "#ed8aa9";
+  const center = lily ? "#f7d77a" : "#f6c45d";
+
+  svg.innerHTML = `
+    <path d="M50 65 Q45 95 49 128" stroke="#315d36"
+      stroke-width="6" fill="none"/>
+    <path d="M48 105 Q20 85 15 105 Q34 119 48 105"
+      fill="#477c45"/>
+    <path d="M51 92 Q78 70 88 91 Q73 110 51 92"
+      fill="#56864b"/>
+    <g transform="translate(50 48)">
+      <ellipse cx="0" cy="-23" rx="12" ry="27" fill="${petal}"/>
+      <ellipse cx="0" cy="-23" rx="12" ry="27" fill="${petal}" transform="rotate(60)"/>
+      <ellipse cx="0" cy="-23" rx="12" ry="27" fill="${petal}" transform="rotate(120)"/>
+      <ellipse cx="0" cy="-23" rx="12" ry="27" fill="${petal}" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-23" rx="12" ry="27" fill="${petal}" transform="rotate(240)"/>
+      <ellipse cx="0" cy="-23" rx="12" ry="27" fill="${petal}" transform="rotate(300)"/>
+      <circle r="11" fill="${center}"/>
+      <circle r="4" fill="#9a642e"/>
+    </g>
+  `;
+
+  svg.style.left = x + "%";
+  svg.style.top = y + "%";
+  svg.style.animationDelay = (index * .23) + "s";
+  flowers.appendChild(svg);
+}
+
+positions.forEach((p, i) => makeFlower(p[0], p[1], p[2], i));
+
+let found = 0;
+
+function collect(button) {
+  if (button.classList.contains("found")) return;
+
+  button.classList.add("found");
+  found++;
+
+  document.getElementById("count").textContent = found;
+
+  if (found === 5) {
+    document.getElementById("hint").textContent =
+      "Bütün sürprizleri buldun! Hediyen seni bekliyor 💜";
+    document.getElementById("chest").style.display = "block";
+  }
+}
+
+function openGift() {
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeLetter() {
+  document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
